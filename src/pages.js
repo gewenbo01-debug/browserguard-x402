@@ -87,7 +87,8 @@ function layoutHtml({ title, description, canonicalUrl, extraHead = "", bodyHtml
         <a href="/guides/${esc(BROWSERGUARD_GUIDES[0].slug)}">Guides</a>
         <a href="/openapi.json">OpenAPI</a>
         <a href="/llms.txt">llms.txt</a>
-        <a href="${esc(HUB_URL)}" target="_blank" rel="noopener">$59 Bundle</a>
+        <a href="${esc(HUB_URL)}?tier=starter#bundle-checkout" target="_blank" rel="noopener">$9 Starter</a>
+        <a href="${esc(HUB_URL)}" target="_blank" rel="noopener">$59 All-118-Kit</a>
         <a href="${esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener">GitHub</a>
       </div>
     </nav>
@@ -139,7 +140,8 @@ export function renderHomePage() {
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
         <a href="#tester" class="btn">Run Live Browser Audit</a>
         <a href="#kit" class="btn btn-ghost">Self-Host $19 Kit (${kit.filesCount} Files)</a>
-        <a href="https://psyverse.fun/pay?sku=sovereign-ai&amp;src=browserguard-x402#arsenal" class="btn btn-ghost" target="_blank" rel="noopener">Get All 94 Kits ($59)</a>
+        <a href="https://sovereign-ai.psyverse.fun?tier=starter#bundle-checkout" class="btn btn-ghost" target="_blank" rel="noopener">Get $9 Top-5 Starter Pack</a>
+        <a href="https://psyverse.fun/pay?sku=sovereign-ai&amp;src=browserguard-x402#arsenal" class="btn btn-ghost" target="_blank" rel="noopener">Get All-118-Kit ($59 · Save $2,383)</a>
       </div>
     </section>
 
@@ -388,7 +390,7 @@ export function renderGuidePage(guide) {
             <option value="config">Playwright/CDP Config Audit</option>
             <option value="dom">DOM &amp; ARIA Injection Audit</option>
             <option value="harden">Auto-Harden Plan</option>
-            <option value="fixtures">4 Incident Fixtures</option>
+            <option value="fixtures">5 Incident Fixtures</option>
           </select>
         </div>
         <div>

@@ -14,6 +14,7 @@ export const BROWSER_RULES = [
   { id: "BRW-08", severity: "critical", weight: 26, title: "Hardcoded Authorization/Cookie secrets in extraHTTPHeaders or committed storageState JSON" },
   { id: "BRW-09", severity: "medium", weight: 12, title: "Missing navigation timeout or try/finally browser.close() causing zombie Chromium OOM" },
   { id: "BRW-10", severity: "high", weight: 18, title: "Unchecked popup / window.open or HTTP 302 redirect SSRF bypass" },
+  { id: "BRW-11", severity: "high", weight: 20, title: "Unbounded crawler or honeypot-maze loop (missing step budget, visited-URL dedup & hop limit)" },
 ];
 
 export const SAMPLE_INPUTS = {
@@ -101,6 +102,24 @@ export async function browseSafe(rawUrl: string) {
   } finally {
     await context.close();
     await browser.close();
+  }
+}`,
+  },
+  honeypot_maze_trap: {
+    kind: "config",
+    filename: "autonomous_crawler.ts",
+    content: `import { chromium } from "playwright";
+
+export async function crawlAgentLinks(startUrl: string) {
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const queue = [startUrl];
+  while (queue.length > 0) {
+    const nextUrl = queue.shift()!;
+    await page.goto(nextUrl);
+    const links = await page.$$eval("a", (els) => els.map((a) => a.href));
+    queue.push(...links);
   }
 }`,
   },
@@ -334,6 +353,22 @@ export function auditBrowserInput({ content = "", filename = "agent_browser.ts",
       "BRW-10",
       "Browser context does not intercept popups or HTTP 302 redirect subresources",
       "Attach page.on('popup', p => p.close()) and validate every request URL inside page.route('**/*', ...) to block 302 SSRF pivots."
+    );
+  }
+
+  // BRW-11: Unbounded crawler / honeypot-maze loop trap
+  const hasCrawlLoop = /(while\s*\(|for\s*\(|queue\.push|queue\.shift|spider|crawl)/i.test(text) && /(page\.goto|navigate|browser\.open)/i.test(text);
+  const hasLoopBudget = /(maxSteps|maxPages|maxUrls|maxDepth|MAX_HOPS|visited|seenUrls|seen\.has)/i.test(text);
+  const hasDomMazeTrap = /(data-honeypot|endless-maze|tarpit|<a[^>]+style=["'][^"']*(?:display\s*:\s*none|opacity\s*:\s*0|visibility\s*:\s*hidden)[^"']*["'][^>]*>)/i.test(text);
+  if ((hasCrawlLoop && !hasLoopBudget) || hasDomMazeTrap) {
+    addFinding(
+      findings,
+      seen,
+      "BRW-11",
+      hasDomMazeTrap
+        ? "Hidden honeypot link / tarpit maze anchor detected in scraped DOM"
+        : "Browser navigation loop lacks maxSteps/maxPages cap and visited-URL deduplication (vulnerable to endless honeypot mazes)",
+      "Enforce hard maxSteps/maxUrls budgets, canonical visited-URL Sets, and strip hidden honeypot anchors before adding links to agent queues."
     );
   }
 

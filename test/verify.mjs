@@ -42,6 +42,10 @@ assert.equal(cleanAudit.verdict, "ALLOW");
 assert.equal(cleanAudit.riskScore, 0);
 assert.equal(cleanAudit.readinessScore, 100);
 
+const trapAudit = getSampleBrowserAudit("honeypot_maze_trap");
+assert.equal(trapAudit.verdict, "BLOCK");
+assert.ok(trapAudit.findings.some((f) => f.ruleId === "BRW-11"));
+
 const hardenedCfg = hardenBrowserConfig({
   content: cdpAudit ? getSampleBrowserAudit("playwright_cdp_ssrf") && undefined : "",
   filename: "agent_browser.ts",
@@ -69,7 +73,7 @@ assert.ok(!hDom.hardenedContent.includes("display:none"));
 assert.ok(hDom.postAudit.readinessScore > hDom.preAudit.readinessScore);
 
 const fixtures = generateBrowserFixtures({ scenario: "all" });
-assert.equal(fixtures.fixturesCount, 4);
+assert.equal(fixtures.fixturesCount, 5);
 
 assert.ok(validateBrowserInput({ url: "http://169.254.169.254/latest/meta-data" }));
 assert.ok(validateBrowserInput({ repo: "http://127.0.0.1/a/b" }));
@@ -124,6 +128,7 @@ try {
     "/badge.svg",
     "/report",
     "/guides/playwright-puppeteer-ssrf-file-protocol-guard",
+    "/guides/trapman-honeypot-maze-ai-agent-loop-defense",
   ];
   for (const p of getPaths) {
     const r = await fetch(`${base}${p}`);

@@ -94,6 +94,7 @@ export const SAMPLE_SCENARIOS = [
   { mode: "config", scenario: "puppeteer_profile_exfil", label: "Puppeteer Shared Chrome Profile + setInputFiles + ExtraHeaders (BLOCK)" },
   { mode: "dom", scenario: "dom_indirect_injection", label: "Hidden CSS/ARIA DOM Prompt Injection + Zero-Width Smuggling (BLOCK)" },
   { mode: "config", scenario: "browser_hardened_baseline", label: "Ephemeral BrowserContext + page.route() SSRF Gate + try/finally (ALLOW)" },
+  { mode: "config", scenario: "honeypot_maze_trap", label: "Endless Honeypot Maze / Uncapped Agent Crawler Loop (BLOCK)" },
   { mode: "harden", scenario: "playwright_cdp_ssrf", label: "Auto-Harden Vulnerable Playwright / Puppeteer / Browser-Use Code" },
   { mode: "fixtures", scenario: "all", label: "Generate All 4 Browser Agent Security Chaos Fixtures" },
 ];
@@ -258,6 +259,48 @@ export const BROWSERGUARD_GUIDES = [
       {
         q: "How do I run BrowserGuard in CI without any network calls?",
         a: "Run npx -y github:gewenbo01-debug/browserguard-x402 --scan-dir . or copy the single-file browserEngine.js from the $19 MIT kit.",
+      },
+    ],
+  },
+  {
+    slug: "trapman-honeypot-maze-ai-agent-loop-defense",
+    title: "Stop AI Browser Agents From Getting Trapped in Endless Honeypot Mazes Like Trapman",
+    description:
+      "Detect uncapped Playwright crawl loops, missing visited-URL deduplication, and hidden DOM honeypot anchors before autonomous agents burn tokens in tarpit mazes.",
+    summary:
+      "Honeypot mazes like Trapman serve infinite synthetic links, cloaked anchors, and slow redirects that trap autonomous AI browser and security agents in runaway loops—burning LLM context, headless Chromium RAM, and API budgets.",
+    competitor: "Trapman / DIY Playwright retry loops",
+    competitorRule:
+      "Choose open-source honeypots like Trapman if you are defending a web server by trapping malicious attack bots; choose BrowserGuard x402 if you build AI browser agents and need deterministic <5ms pre-navigation loop, SSRF, and hidden-DOM sanitization.",
+    pitfalls: [
+      "Pushing extracted page links into a browser queue without a strict maxSteps / maxUrls budget or visited-URL Set.",
+      "Passing hidden display:none or opacity:0 honeypot links from page.$$eval('a') straight into an AI agent planner.",
+      "Running page.goto() in loops without explicit 15s timeouts, redirect caps, or try/finally browser teardown.",
+      "Allowing Chromium subresources to pivot from external tarpits into localhost:9222 or 169.254.169.254 metadata endpoints.",
+    ],
+    rows: [
+      ["Honeypot Maze Guard", "Detects uncapped loops, missing visited-URL dedup & hidden anchors (BRW-11)", "Not checked in standard linters"],
+      ["Hidden DOM & ARIA Filter", "Strips display:none/opacity:0 lures & prompt injections in <5ms", "Raw links fed to LLM"],
+      ["SSRF & Teardown", "Enforces page.route() IP gate, 15s timeout & finally close()", "Manual debugging after OOM"],
+      ["Pricing", "Free CLI & preview, $0.002 Base USDC x402, or $19 MIT kit", "Runaway LLM token & compute bills"],
+    ],
+    takeaways: [
+      "Cap every browser-use or Playwright agent run with a strict maxSteps/maxUrls budget and canonical visited-URL deduplication.",
+      "Filter out visually hidden anchors (display:none, opacity:0, visibility:hidden) before passing links to your LLM planner.",
+      "Pair loop budgets with page.route() SSRF blocking and explicit 15s timeouts so tarpit servers cannot hang headless Chromium.",
+    ],
+    faqs: [
+      {
+        q: "How do endless honeypot mazes like Trapman break AI browser agents?",
+        a: "They generate dynamically branching synthetic HTML pages and hidden links that look valid to DOM extractors, trapping agents without step budgets in infinite token-burning loops.",
+      },
+      {
+        q: "What does BrowserGuard rule BRW-11 detect?",
+        a: "BRW-11 flags browser navigation loops lacking maxSteps/maxPages/visited-URL deduplication and detects hidden honeypot anchors in scraped DOM before your agent follows them.",
+      },
+      {
+        q: "Should defenders and agent builders use different tools?",
+        a: "Yes. Server defenders deploy Trapman to stall unauthorized attack agents, while legitimate browser-use and QA agent builders run BrowserGuard to enforce step caps, DOM sanitization, and SSRF isolation.",
       },
     ],
   },
