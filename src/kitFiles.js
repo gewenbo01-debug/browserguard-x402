@@ -4,7 +4,7 @@ export function buildSampleKitFiles() {
       name: "README.md",
       content: `# BrowserGuard x402 — Free Sample Kit (2-File Preview)
 
-Full 6-file MIT kit ($19 once, or $9 Top-5 Starter / $59 All-119-Kit Bundle at https://sovereign-ai.psyverse.fun):
+Full 6-file MIT kit ($19 once, or $9 Top-5 Starter / $59 All-121-Kit Bundle at https://sovereign-ai.psyverse.fun):
 - browserEngine.js (11-rule Playwright/Puppeteer/CDP, honeypot maze & DOM injection firewall)
 - ssrf-page-route-guard.ts (Playwright page.route() protocol, DNS-rebinding & 302 SSRF blocker)
 - dom-prompt-sanitizer.ts (Hidden CSS, adversarial aria-label & zero-width DOM scrubber)
