@@ -88,7 +88,7 @@ function layoutHtml({ title, description, canonicalUrl, extraHead = "", bodyHtml
         <a href="/openapi.json">OpenAPI</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="${esc(HUB_URL)}?tier=starter#bundle-checkout" target="_blank" rel="noopener">$9 Starter</a>
-        <a href="${esc(HUB_URL)}" target="_blank" rel="noopener">$59 All-125-Kit</a>
+        <a href="${esc(HUB_URL)}" target="_blank" rel="noopener">$59 All-126-Kit</a>
         <a href="${esc(GITHUB_REPO_URL)}" target="_blank" rel="noopener">GitHub</a>
       </div>
     </nav>
@@ -141,7 +141,7 @@ export function renderHomePage() {
         <a href="#tester" class="btn">Run Live Browser Audit</a>
         <a href="#kit" class="btn btn-ghost">Self-Host $19 Kit (${kit.filesCount} Files)</a>
         <a href="https://sovereign-ai.psyverse.fun?tier=starter#bundle-checkout" class="btn btn-ghost" target="_blank" rel="noopener">Get $9 Top-5 Starter Pack</a>
-        <a href="https://psyverse.fun/pay?sku=sovereign-ai&amp;src=browserguard-x402#arsenal" class="btn btn-ghost" target="_blank" rel="noopener">Get All-125-Kit ($59 · Save $2,516)</a>
+        <a href="https://psyverse.fun/pay?sku=sovereign-ai&amp;src=browserguard-x402#arsenal" class="btn btn-ghost" target="_blank" rel="noopener">Get All-126-Kit ($59 · Save $2,535)</a>
       </div>
     </section>
 
